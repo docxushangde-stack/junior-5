@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top One 方格幾何記憶架構｜J07UZH_010101 字音字形與形似字辨析</title>
+  <style>
+    :root {
+      --navy: #0B1D3A;
+      --navy-light: #152D55;
+      --gold: #E5B437;
+      --gold-soft: #FDF6E2;
+      --bg: #F4F6FA;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --accent: #1E40AF;
+      --accent-soft: #EFF6FF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 56px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #FFFFFF;
+      padding: 20px 20px 24px;
+      box-shadow: 0 4px 12px rgba(11, 29, 58, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .back-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+
+    .code-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #CBD5E1;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--gold-soft);
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 18px;
+      background: var(--gold);
+      border-radius: 3px;
+    }
+
+    /* 9 格幾何記憶網格 */
+    .grid-9 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .grid-9 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .grid-cell {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .grid-cell:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      background: #FFFFFF;
+    }
+
+    .grid-cell.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 6px 14px rgba(30, 64, 175, 0.12);
+    }
+
+    .grid-cell.center-cell {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #FFFFFF;
+      border-color: var(--gold);
+    }
+
+    .grid-cell.center-cell .cell-tag {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .grid-cell.center-cell .cell-desc {
+      color: #E2E8F0;
+    }
+
+    .cell-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--navy);
+      color: var(--gold);
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-bottom: 8px;
+    }
+
+    .cell-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cell-desc {
+      font-size: 13.5px;
+      color: #374151;
+    }
+
+    /* 口訣區塊 */
+    .mantra-box {
+      margin-top: 16px;
+      background: var(--gold-soft);
+      border-left: 5px solid var(--gold);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 15px;
+      color: var(--navy);
+    }
+
+    .mantra-box strong {
+      font-weight: 800;
+    }
+
+    /* 1+N 因果對比表 */
+    .quiz-toggle-btn {
+      background: var(--navy);
+      color: #FFFFFF;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .quiz-toggle-btn:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .table-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 18px 0 8px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th {
+      background: var(--navy);
+      color: var(--gold);
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #F9FAFB;
+    }
+
+    .root-cell {
+      font-weight: 800;
+      color: var(--navy);
+      background: var(--gold-soft) !important;
+      white-space: nowrap;
+    }
+
+    .hide-answer .maskable {
+      filter: blur(5px);
+      user-select: none;
+      transition: filter 0.2s ease;
+    }
+
+    .hide-answer .maskable:hover {
+      filter: none;
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 28px auto 0;
+      padding: 0 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="nav-bar">
+        <div class="back-links">
+          <a class="nav-btn" href="https://docxushangde-stack.github.io/junior-5/junior_chinese_54.html">← 回國中國文 54 主題</a>
+          <a class="nav-btn" href="https://docxushangde-stack.github.io/junior-5/">回五科總入口</a>
+        </div>
+        <span class="code-badge">J07UZH_010101_D01</span>
+      </div>
+      <h1>01. 字音字形與形似字辨析｜方格幾何記憶架構</h1>
+      <p class="subtitle">Top One 國中國文・國一上一段｜看部首知義 ＋ 配詞語定音</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- 區塊一：9 格幾何記憶架構 -->
+    <section class="section-card">
+      <div class="section-head">
+        <h2 class="section-title">方格幾何記憶架構（點擊方格聚焦記憶）</h2>
+      </div>
+
+      <div class="grid-9" id="memory-grid">
+        <div class="grid-cell">
+          <span class="cell-tag">格 1</span>
+          <div class="cell-title">看部首（形符）</div>
+          <div class="cell-desc">部首決定意思分類：如「氵」與水有關、「火」與熱有關、「扌」與手部動作有關。</div>
+        </div>
+        <div class="grid-cell">
+          <span class="cell-tag">格 2</span>
+          <div class="cell-title">辨聲旁（聲符）</div>
+          <div class="cell-desc">聲旁提示大概讀音：如「堯」字族多唸 ㄧㄠˊ / ㄖㄠˋ / ㄋㄠˊ，但仍須逐字確認。</div>
+        </div>
+        <div class="grid-cell">
+          <span class="cell-tag">格 3</span>
+          <div class="cell-title">抓錯別字黑名單</div>
+          <div class="cell-desc">把段考與模擬考寫錯的字集中整理成一份清單，考前只專心複習這份。</div>
+        </div>
+        <div class="grid-cell">
+          <span class="cell-tag">格 4</span>
+          <div class="cell-title">形似字雙胞胎</div>
+          <div class="cell-desc">長相只差一兩筆或部首不同：<br><strong>辨 / 辯 / 瓣 / 辦</strong><br><strong>戊 / 戌 / 戍 / 戎</strong></div>
+        </div>
+        <div class="grid-cell center-cell">
+          <span class="cell-tag">核心</span>
+          <div class="cell-title">01. 字音字形辨析</div>
+          <div class="cell-desc">精準辨識「形」與「音」<br>看部首知義 ＋ 配詞語定音<br>（會考單題與寫作高分門檻）</div>
+        </div>
+        <div class="grid-cell">
+          <span class="cell-tag">格 6</span>
+          <div class="cell-title">破音字切換</div>
+          <div class="cell-desc">一字多音，依意思切換讀音：如「長」身高唸 <strong>ㄔㄤˊ</strong>；成長、首領唸 <strong>ㄓㄤˇ</strong>。</div>
+        </div>
+        <div class="grid-cell">
+          <span class="cell-tag">格 7</span>
+          <div class="cell-title">配詞語定讀音</div>
+          <div class="cell-desc">不要單獨死背單字，連詞一起唸：阻「撓」ㄋㄠˊ、圍「繞」ㄖㄠˋ、「供」給 ㄍㄨㄥ。</div>
+        </div>
+        <div class="grid-cell">
+          <span class="cell-tag">格 8</span>
+          <div class="cell-title">造短句防混淆</div>
+          <div class="cell-desc">把易混字塞進同一句：「<strong>辨</strong>別真假，<strong>辯</strong>論輸贏，<strong>瓣</strong>落花謝，<strong>辦</strong>事順利。」</div>
+        </div>
+        <div class="grid-cell">
+          <span class="cell-tag">格 9</span>
+          <div class="cell-title">造字法則輔助</div>
+          <div class="cell-desc">六書「形聲字」佔漢字多數，拆解「形符＋聲符」最快推測字義與讀音。</div>
+        </div>
+      </div>
+
+      <div class="mantra-box">
+        <strong>記憶口訣：</strong>看部首，知意思；配詞語，定讀音；造短句，防混淆；抓錯題，建黑名單。
+      </div>
+    </section>
+
+    <!-- 區塊二：1+N 因果對比表 -->
+    <section class="section-card" id="compare-section">
+      <div class="section-head">
+        <h2 class="section-title">1+N 因果對比表（易混淆字實戰）</h2>
+        <button class="quiz-toggle-btn" id="toggle-quiz">開啟自我測驗（隱藏答案）</button>
+      </div>
+
+      <div class="table-label">類型 A：「1（相同聲旁）」→「N（換部首，意思完全不同）」</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>1（核心結構）</th>
+              <th>N（衍生形似字）</th>
+              <th>判斷關鍵（看部首／部件）</th>
+              <th>正確讀音</th>
+              <th>必背代表詞語</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="root-cell" rowspan="5">堯（ㄧㄠˊ）</td>
+              <td><strong>澆</strong></td>
+              <td class="maskable">氵（與水有關）</td>
+              <td class="maskable">ㄐㄧㄠ</td>
+              <td>澆水、澆花</td>
+            </tr>
+            <tr>
+              <td><strong>燒</strong></td>
+              <td class="maskable">火（與火有關）</td>
+              <td class="maskable">ㄕㄠ</td>
+              <td>燒火、發燒</td>
+            </tr>
+            <tr>
+              <td><strong>繞</strong></td>
+              <td class="maskable">糹（與線、纏繞有關）</td>
+              <td class="maskable">ㄖㄠˋ</td>
+              <td>圍繞、繞道</td>
+            </tr>
+            <tr>
+              <td><strong>撓</strong></td>
+              <td class="maskable">扌（與手、阻擋有關）</td>
+              <td class="maskable">ㄋㄠˊ</td>
+              <td>阻撓、不屈不撓</td>
+            </tr>
+            <tr>
+              <td><strong>饒</strong></td>
+              <td class="maskable">飠（與豐足、寬恕有關）</td>
+              <td class="maskable">ㄖㄠˊ</td>
+              <td>豐饒、求饒</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-label">類型 B：「1（中間部件不同）」→「N（意思與詞性分家）」</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>1（核心兩側）</th>
+              <th>N（中間部件）</th>
+              <th>判斷關鍵</th>
+              <th>正確讀音</th>
+              <th>一句話記憶</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="root-cell" rowspan="4">辛 ＋ 辛</td>
+              <td><strong>辨</strong>（刂）</td>
+              <td class="maskable">用刀把東西切開分清楚</td>
+              <td class="maskable">ㄅㄧㄢˋ</td>
+              <td>辨別真假</td>
+            </tr>
+            <tr>
+              <td><strong>辯</strong>（言）</td>
+              <td class="maskable">用嘴說道理爭論</td>
+              <td class="maskable">ㄅㄧㄢˋ</td>
+              <td>辯論比賽</td>
+            </tr>
+            <tr>
+              <td><strong>瓣</strong>（瓜）</td>
+              <td class="maskable">像瓜果一樣一瓣一瓣</td>
+              <td class="maskable">ㄅㄢˋ</td>
+              <td>花瓣、蒜瓣</td>
+            </tr>
+            <tr>
+              <td><strong>辦</strong>（力）</td>
+              <td class="maskable">出力去處理事情</td>
+              <td class="maskable">ㄅㄢˋ</td>
+              <td>辦事、辦法</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-label">類型 C：「1（同一字形）」→「N（破音字，依語境換音）」</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>1（字形）</th>
+              <th>讀音 A 與意義</th>
+              <th>代表詞語 A</th>
+              <th>讀音 B 與意義</th>
+              <th>代表詞語 B</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="root-cell">長</td>
+              <td class="maskable"><strong>ㄔㄤˊ</strong>（距離、時間久）</td>
+              <td>長度、漫長</td>
+              <td class="maskable"><strong>ㄓㄤˇ</strong>（生長、首領）</td>
+              <td>成長、班長</td>
+            </tr>
+            <tr>
+              <td class="root-cell">供</td>
+              <td class="maskable"><strong>ㄍㄨㄥ</strong>（提供、供應）</td>
+              <td>供給、供應</td>
+              <td class="maskable"><strong>ㄍㄨㄥˋ</strong>（奉獻、陳述案情）</td>
+              <td>供品、口供</td>
+            </tr>
+            <tr>
+              <td class="root-cell">數</td>
+              <td class="maskable"><strong>ㄕㄨˋ</strong>（數目、計算學科）</td>
+              <td>數學、分數</td>
+              <td class="maskable"><strong>ㄕㄨˇ</strong>（一一計算、列舉）</td>
+              <td>數羊、數落</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Top One 數位學習平台｜國中國文・方格幾何記憶架構（D01）
+  </footer>
+
+  <script>
+    // 點擊 9 格高亮聚焦
+    const cells = document.querySelectorAll(".grid-cell");
+    cells.forEach((cell) => {
+      cell.addEventListener("click", () => {
+        const isActive = cell.classList.contains("active");
+        cells.forEach((c) => c.classList.remove("active"));
+        if (!isActive) cell.classList.add("active");
+      });
+    });
+
+    // 自我測驗模式（隱藏／顯示答案）
+    const toggleBtn = document.getElementById("toggle-quiz");
+    const compareSection = document.getElementById("compare-section");
+    toggleBtn.addEventListener("click", () => {
+      const hidden = compareSection.classList.toggle("hide-answer");
+      toggleBtn.textContent = hidden
+        ? "顯示所有答案（滑鼠移到格子上可單獨偷看）"
+        : "開啟自我測驗（隱藏答案）";
+    });
+  </script>
+</body>
+</html>
