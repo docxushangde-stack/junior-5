@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top One 1+N 因果對比與字卡｜J07UZH_010101_V01 字音字形與形似字辨析</title>
+  <style>
+    :root {
+      --navy: #0B1D3A;
+      --navy-light: #152D55;
+      --gold: #E5B437;
+      --gold-soft: #FDF6E2;
+      --bg: #F4F6FA;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 56px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #FFFFFF;
+      padding: 20px 20px 24px;
+      box-shadow: 0 4px 12px rgba(11, 29, 58, 0.18);
+    }
+
+    .header-inner { max-width: 1080px; margin: 0 auto; }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .back-links { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+
+    .code-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+    .subtitle { font-size: 14px; color: #CBD5E1; }
+
+    main {
+      max-width: 1080px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--gold-soft);
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 18px;
+      background: var(--gold);
+      border-radius: 3px;
+    }
+
+    .toggle-btn {
+      background: var(--navy);
+      color: #FFFFFF;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-btn:hover { background: var(--gold); color: var(--navy); }
+
+    .table-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 16px 0 8px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th {
+      background: var(--navy);
+      color: var(--gold);
+      text-align: left;
+      padding: 10px 12px;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td { background: #F9FAFB; }
+
+    .root-cell {
+      font-weight: 800;
+      color: var(--navy);
+      background: var(--gold-soft) !important;
+      white-space: nowrap;
+    }
+
+    .hide-answer .maskable {
+      filter: blur(5px);
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .hide-answer .maskable:hover { filter: none; }
+
+    footer {
+      max-width: 1080px;
+      margin: 28px auto 0;
+      padding: 0 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="nav-bar">
+        <div class="back-links">
+          <a class="nav-btn" href="https://docxushangde-stack.github.io/junior-5/junior_chinese_54.html">← 回國中國文 54 主題</a>
+          <a class="nav-btn" href="https://docxushangde-stack.github.io/junior-5/03_網站與同步檔案/grids/J07UZH_010101_D01.html">看 9 格記憶架構 (D01)</a>
+        </div>
+        <span class="code-badge">J07UZH_010101_V01</span>
+      </div>
+      <h1>01. 字音字形與形似字辨析｜1+N 因果對比與字卡</h1>
+      <p class="subtitle">Top One 國中國文・國一上一段｜看部首知義 ＋ 配詞語定音</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-card" id="compare-section">
+      <div class="section-head">
+        <h2 class="section-title">1+N 因果對比表（可開啟自我測驗模式）</h2>
+        <button class="toggle-btn" id="toggle-quiz">開啟自我測驗（隱藏答案）</button>
+      </div>
+
+      <div class="table-label">類型 A：「1（相同聲旁：堯）」→「N（換部首，意思與讀音改變）」</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>1（核心結構）</th>
+              <th>N（衍生形似字）</th>
+              <th>判斷關鍵（看部首）</th>
+              <th>正確讀音</th>
+              <th>必背代表詞語</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="root-cell" rowspan="5">堯（ㄧㄠˊ）</td>
+              <td><strong>澆</strong></td>
+              <td class="maskable">氵（與水有關）</td>
+              <td class="maskable">ㄐㄧㄠ</td>
+              <td>澆水、澆花</td>
+            </tr>
+            <tr>
+              <td><strong>燒</strong></td>
+              <td class="maskable">火（與火有關）</td>
+              <td class="maskable">ㄕㄠ</td>
+              <td>燒火、發燒</td>
+            </tr>
+            <tr>
+              <td><strong>繞</strong></td>
+              <td class="maskable">糹（與線、纏繞有關）</td>
+              <td class="maskable">ㄖㄠˋ</td>
+              <td>圍繞、繞道</td>
+            </tr>
+            <tr>
+              <td><strong>撓</strong></td>
+              <td class="maskable">扌（與手、阻擋有關）</td>
+              <td class="maskable">ㄋㄠˊ</td>
+              <td>阻撓、不屈不撓</td>
+            </tr>
+            <tr>
+              <td><strong>饒</strong></td>
+              <td class="maskable">飠（與豐足、寬恕有關）</td>
+              <td class="maskable">ㄖㄠˊ</td>
+              <td>豐饒、求饒</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-label">類型 B：「1（中間部件不同）」→「N（意思與詞性分家）」</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>1（核心兩側）</th>
+              <th>N（中間部件）</th>
+              <th>判斷關鍵</th>
+              <th>正確讀音</th>
+              <th>一句話記憶</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="root-cell" rowspan="4">辛 ＋ 辛</td>
+              <td><strong>辨</strong>（刂）</td>
+              <td class="maskable">用刀把東西切開分清楚</td>
+              <td class="maskable">ㄅㄧㄢˋ</td>
+              <td>辨別真假</td>
+            </tr>
+            <tr>
+              <td><strong>辯</strong>（言）</td>
+              <td class="maskable">用嘴說道理爭論</td>
+              <td class="maskable">ㄅㄧㄢˋ</td>
+              <td>辯論比賽</td>
+            </tr>
+            <tr>
+              <td><strong>瓣</strong>（瓜）</td>
+              <td class="maskable">像瓜果一樣一瓣一瓣</td>
+              <td class="maskable">ㄅㄢˋ</td>
+              <td>花瓣、蒜瓣</td>
+            </tr>
+            <tr>
+              <td><strong>辦</strong>（力）</td>
+              <td class="maskable">出力去處理事情</td>
+              <td class="maskable">ㄅㄢˋ</td>
+              <td>辦事、辦法</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-label">類型 C：「1（同一字形）」→「N（破音字，依語境換音）」</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>1（字形）</th>
+              <th>讀音 A 與意義</th>
+              <th>代表詞語 A</th>
+              <th>讀音 B 與意義</th>
+              <th>代表詞語 B</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="root-cell">長</td>
+              <td class="maskable"><strong>ㄔㄤˊ</strong>（距離、時間久）</td>
+              <td>長度、漫長</td>
+              <td class="maskable"><strong>ㄓㄤˇ</strong>（生長、首領）</td>
+              <td>成長、班長</td>
+            </tr>
+            <tr>
+              <td class="root-cell">供</td>
+              <td class="maskable"><strong>ㄍㄨㄥ</strong>（提供、供應）</td>
+              <td>供給、供應</td>
+              <td class="maskable"><strong>ㄍㄨㄥˋ</strong>（奉獻、陳述案情）</td>
+              <td>供品、口供</td>
+            </tr>
+            <tr>
+              <td class="root-cell">數</td>
+              <td class="maskable"><strong>ㄕㄨˋ</strong>（數目、計算學科）</td>
+              <td>數學、分數</td>
+              <td class="maskable"><strong>ㄕㄨˇ</strong>（一一計算、列舉）</td>
+              <td>數羊、數落</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Top One 數位學習平台｜國中國文・1+N 因果對比與字卡（V01）
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById("toggle-quiz");
+    const compareSection = document.getElementById("compare-section");
+    toggleBtn.addEventListener("click", () => {
+      const hidden = compareSection.classList.toggle("hide-answer");
+      toggleBtn.textContent = hidden
+        ? "顯示所有答案（滑鼠移到格子上可單獨偷看）"
+        : "開啟自我測驗（隱藏答案）";
+    });
+  </script>
+</body>
+</html>
