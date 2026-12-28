@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top One 國中地理｜54 核心主題總覽</title>
+  <style>
+    :root {
+      --navy: #0B1D3A;
+      --navy-light: #152D55;
+      --gold: #E5B437;
+      --gold-soft: #FDF6E2;
+      --bg: #F4F6FA;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --done: #10B981;
+      --grid-accent: #1E40AF;
+      --grid-soft: #EFF6FF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    /* 頂部品牌列 */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #FFFFFF;
+      padding: 24px 20px 18px;
+      box-shadow: 0 4px 12px rgba(11, 29, 58, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .progress-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(229, 180, 55, 0.45);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      color: #F9FAFB;
+    }
+
+    .progress-pill strong {
+      color: var(--gold);
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #CBD5E1;
+      margin-bottom: 16px;
+    }
+
+    /* 橫式學期頁籤 */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: rgba(255, 255, 255, 0.1);
+      color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 18px;
+      border-radius: 8px 8px 0 0;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+      font-weight: 800;
+    }
+
+    /* 主內容區 */
+    main {
+      max-width: 1180px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .semester-heading {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 260px;
+      max-width: 360px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #D1D5DB;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(11, 29, 58, 0.12);
+    }
+
+    /* 直式下拉選單（手風琴） */
+    .accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .exam-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .exam-header {
+      width: 100%;
+      background: #FFFFFF;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+
+    .exam-header:hover {
+      background: #F8FAFC;
+    }
+
+    .exam-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .exam-tag {
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .exam-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .chevron {
+      font-size: 14px;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+
+    .exam-section.collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .exam-section.collapsed .exam-body {
+      display: none;
+    }
+
+    .exam-body {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* 單一主題卡片 */
+    .topic-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      background: #FCFDFF;
+      transition: all 0.15s ease;
+    }
+
+    .topic-row:hover {
+      border-color: #CBD5E1;
+      border-left-color: var(--navy);
+      background: #FFFFFF;
+    }
+
+    .topic-row.completed {
+      border-left-color: var(--done);
+      background: #F0FDF4;
+    }
+
+    .topic-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1 1 300px;
+    }
+
+    .topic-check {
+      width: 18px;
+      height: 18px;
+      margin-top: 4px;
+      accent-color: var(--done);
+      cursor: pointer;
+    }
+
+    .topic-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .topic-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+      background: #F1F5F9;
+      padding: 1px 6px;
+      border-radius: 4px;
+      width: fit-content;
+    }
+
+    .topic-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .topic-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .action-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--navy);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .action-btn:hover {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .action-btn.gold {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--navy);
+    }
+
+    .action-btn.gold:hover {
+      background: var(--gold);
+    }
+
+    .action-btn.grid-btn {
+      background: var(--grid-soft);
+      border-color: #93C5FD;
+      color: var(--grid-accent);
+    }
+
+    .action-btn.grid-btn:hover {
+      background: var(--grid-accent);
+      color: #FFFFFF;
+      border-color: var(--grid-accent);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 15px;
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px dashed #CBD5E1;
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 28px auto 0;
+      padding: 0 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand-title">
+          <span class="badge">TOP ONE</span>
+          <h1>國中地理（54 核心主題）</h1>
+        </div>
+        <div class="progress-pill">
+          學習進度：<strong id="done-count">0</strong> / 54 主題
+        </div>
+      </div>
+      <div class="subtitle">
+        對應 108 課綱與國中會考命題趨勢｜6 學期 × 3 次段考 × 3 核心主題
+      </div>
+      <!-- 橫式學期頁籤 -->
+      <nav class="tabs" id="semester-tabs" aria-label="學期切換"></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <div class="semester-heading" id="current-semester-title">國一上（七上・臺灣自然地理）</div>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="搜尋主題關鍵字或代碼（例：等高線、J07UGE）..." />
+      </div>
+    </div>
+
+    <!-- 直式下拉內容區 -->
+    <div class="accordion-group" id="content-area"></div>
+  </main>
+
+  <footer>
+    Top One 數位學習平台｜標準代碼格式：J{年級}{學期}GE_{段考}{主題}{序號}_C01
+  </footer>
+
+  <script>
+    // 完整 54 主題資料（6 學期 × 3 次段考 × 3 主題）
+    const CURRICULUM = [
+      {
+        id: "7U",
+        tab: "國一上",
+        fullTitle: "國一上（七上・臺灣自然地理）",
+        gradeCode: "07",
+        semCode: "U",
+        exams: [
+          {
+            no: "01",
+            name: "一段",
+            topics: [
+              { seq: "01", title: "01. 經緯線、時區與相對／絕對位置" },
+              { seq: "02", title: "02. 地圖要素、比例尺與方向判斷" },
+              { seq: "03", title: "03. 等高線地形圖與剖面圖判讀" }
+            ]
+          },
+          {
+            no: "02",
+            name: "二段",
+            topics: [
+              { seq: "04", title: "04. 台灣五大地形與板塊構造" },
+              { seq: "05", title: "05. 海岸類型（沙岸、岩岸、珊瑚礁）與離島" },
+              { seq: "06", title: "06. 台灣氣候特徵（季風、雨量與地形雨）" }
+            ]
+          },
+          {
+            no: "03",
+            name: "期末",
+            topics: [
+              { seq: "07", title: "07. 台灣主要河川特徵與水資源問題" },
+              { seq: "08", title: "08. 台灣常見氣象與地質災害（颱風、地震）" },
+              { seq: "09", title: "09. 台灣環境保護與國家公園" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "7L",
+        tab: "國一下",
+        fullTitle: "國一下（七下・臺灣人文地理）",
+        gradeCode: "07",
+        semCode: "L",
+        exams: [
+          {
+            no: "01",
+            name: "一段",
+            topics: [
+              { seq: "10", title: "10. 人口成長、人口轉型與人口金字塔" },
+              { seq: "11", title: "11. 人口分布與遷移（推力與拉力）" },
+              { seq: "12", title: "12. 多元族群分布與文化地景" }
+            ]
+          },
+          {
+            no: "02",
+            name: "二段",
+            topics: [
+              { seq: "13", title: "13. 聚落形態與都市化現象" },
+              { seq: "14", title: "14. 台灣第一級產業（農漁牧）與轉型" },
+              { seq: "15", title: "15. 台灣第二級產業（工業區位與轉型）" }
+            ]
+          },
+          {
+            no: "03",
+            name: "期末",
+            topics: [
+              { seq: "16", title: "16. 台灣第三級產業與交通網（高鐵／港口）" },
+              { seq: "17", title: "17. 台灣四大區域特色與發展差異" },
+              { seq: "18", title: "18. 台灣與全球化下的國際連結" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "8U",
+        tab: "國二上",
+        fullTitle: "國二上（八上・中國與東北亞）",
+        gradeCode: "08",
+        semCode: "U",
+        exams: [
+          {
+            no: "01",
+            name: "一段",
+            topics: [
+              { seq: "19", title: "19. 中國位置、三大階梯地形與河川" },
+              { seq: "20", title: "20. 中國氣候特徵與秦嶺—淮河分界" },
+              { seq: "21", title: "21. 中國人口分布（黑河—騰衝線）與民族" }
+            ]
+          },
+          {
+            no: "02",
+            name: "二段",
+            topics: [
+              { seq: "22", title: "22. 中國傳統農業區（南稻北麥）與轉型" },
+              { seq: "23", title: "23. 中國經濟特區、三大經濟帶與區域差異" },
+              { seq: "24", title: "24. 中國環境問題（沙塵暴、水資源不均）" }
+            ]
+          },
+          {
+            no: "03",
+            name: "期末",
+            topics: [
+              { seq: "25", title: "25. 日本自然環境、板塊與海洋性氣候" },
+              { seq: "26", title: "26. 日本與韓國產業特色與資源依賴" },
+              { seq: "27", title: "27. 東北亞地緣位置與區域經濟整合" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "8L",
+        tab: "國二下",
+        fullTitle: "國二下（八下・東南亞、南亞、西亞北非、歐洲）",
+        gradeCode: "08",
+        semCode: "L",
+        exams: [
+          {
+            no: "01",
+            name: "一段",
+            topics: [
+              { seq: "28", title: "28. 東南亞季風環境、熱帶栽培業與文化" },
+              { seq: "29", title: "29. 南亞季風、三大地形與人口／科技產業" },
+              { seq: "30", title: "30. 西亞與北非：乾燥氣候、綠洲與石油資源" }
+            ]
+          },
+          {
+            no: "02",
+            name: "二段",
+            topics: [
+              { seq: "31", title: "31. 歐洲地形、冰河作用與氣候類型" },
+              { seq: "32", title: "32. 歐洲聯盟（EU）整合與經濟特色" },
+              { seq: "33", title: "33. 俄羅斯自然環境、資源與交通幹線" }
+            ]
+          },
+          {
+            no: "03",
+            name: "期末",
+            topics: [
+              { seq: "34", title: "34. 會考專題：亞洲與歐洲氣候圖速判" },
+              { seq: "35", title: "35. 會考專題：宗教、語言與建築分布" },
+              { seq: "36", title: "36. 跨區比較：季風區 vs. 乾燥區生活型態" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "9U",
+        tab: "國三上",
+        fullTitle: "國三上（九上・美洲、非洲、大洋洲與極地）",
+        gradeCode: "09",
+        semCode: "U",
+        exams: [
+          {
+            no: "01",
+            name: "一段",
+            topics: [
+              { seq: "37", title: "37. 北美洲自然地形與氣候分布" },
+              { seq: "38", title: "38. 美國與加拿大專業化農業與高科技帶" },
+              { seq: "39", title: "39. 中南美洲垂直氣候帶與熱帶雨林議題" }
+            ]
+          },
+          {
+            no: "02",
+            name: "二段",
+            topics: [
+              { seq: "40", title: "40. 漠南非洲地形、熱帶氣候與環境問題" },
+              { seq: "41", title: "41. 非洲殖民歷史遺留與單一經濟作物" },
+              { seq: "42", title: "42. 紐澳自然環境、島嶼類型與農礦出口" }
+            ]
+          },
+          {
+            no: "03",
+            name: "期末",
+            topics: [
+              { seq: "43", title: "43. 大洋洲與極地環境、全球暖化衝擊" },
+              { seq: "44", title: "44. 全球氣候帶與行星風系基礎判讀" },
+              { seq: "45", title: "45. 國際分工與全球貿易運輸網" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "9L",
+        tab: "國三下",
+        fullTitle: "國三下（九下・會考總衝刺）",
+        gradeCode: "09",
+        semCode: "L",
+        exams: [
+          {
+            no: "01",
+            name: "一段",
+            topics: [
+              { seq: "46", title: "46. 會考必考：等高線地形與視域判斷" },
+              { seq: "47", title: "47. 會考必考：經緯度、時差與太陽直射" },
+              { seq: "48", title: "48. 會考必考：氣候圖（溫雨圖）判別實戰" }
+            ]
+          },
+          {
+            no: "02",
+            name: "二段",
+            topics: [
+              { seq: "49", title: "49. 會考必考：人口金字塔與產業結構圖" },
+              { seq: "50", title: "50. 會考必考：空間位置與區域問題連動" },
+              { seq: "51", title: "51. 永續發展議題（碳排放、水資源、能源）" }
+            ]
+          },
+          {
+            no: "03",
+            name: "期末",
+            topics: [
+              { seq: "52", title: "52. 會考圖表題：衛星影像與統計地圖解讀" },
+              { seq: "53", title: "53. 跨三冊綜合：自然環境決定人文經濟" },
+              { seq: "54", title: "54. 國中地理全系統心智圖總整" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "topone_junior_geography_progress_v1";
+    let activeSemId = CURRICULUM[0].id;
+    let searchKeyword = "";
+    let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    const tabsEl = document.getElementById("semester-tabs");
+    const contentEl = document.getElementById("content-area");
+    const titleEl = document.getElementById("current-semester-title");
+    const searchEl = document.getElementById("search-input");
+    const doneCountEl = document.getElementById("done-count");
+
+    function updateDoneCount() {
+      const count = Object.values(progress).filter(Boolean).length;
+      doneCountEl.textContent = count;
+    }
+
+    function toggleComplete(code, rowEl) {
+      progress[code] = !progress[code];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      rowEl.classList.toggle("completed", Boolean(progress[code]));
+      updateDoneCount();
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = "";
+      CURRICULUM.forEach((sem) => {
+        const btn = document.createElement("button");
+        btn.className = "tab-btn" + (sem.id === activeSemId ? " active" : "");
+        btn.textContent = sem.tab;
+        btn.addEventListener("click", () => {
+          activeSemId = sem.id;
+          searchEl.value = "";
+          searchKeyword = "";
+          renderTabs();
+          renderContent();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderContent() {
+      const sem = CURRICULUM.find((s) => s.id === activeSemId);
+      titleEl.textContent = searchKeyword
+        ? `搜尋結果：「${searchKeyword}」`
+        : sem.fullTitle;
+
+      contentEl.innerHTML = "";
+      const targetSems = searchKeyword ? CURRICULUM : [sem];
+      let matchedAny = false;
+
+      targetSems.forEach((s) => {
+        s.exams.forEach((exam) => {
+          const filteredTopics = exam.topics.filter((t, idx) => {
+            const topicInExam = String(idx + 1).padStart(2, "0");
+            const code = `J${s.gradeCode}${s.semCode}GE_${exam.no}${topicInExam}${t.seq}_C01`;
+            if (!searchKeyword) return true;
+            const kw = searchKeyword.toLowerCase();
+            return t.title.toLowerCase().includes(kw) || code.toLowerCase().includes(kw);
+          });
+
+          if (filteredTopics.length === 0) return;
+          matchedAny = true;
+
+          const section = document.createElement("section");
+          section.className = "exam-section";
+
+          const header = document.createElement("button");
+          header.type = "button";
+          header.className = "exam-header";
+          header.innerHTML = `
+            <span class="exam-title-wrap">
+              <span class="exam-tag">${s.tab}・${exam.name}</span>
+              <span class="exam-name">${exam.name}範圍（${filteredTopics.length} 主題）</span>
+            </span>
+            <span class="chevron">▼</span>
+          `;
+          header.addEventListener("click", () => {
+            section.classList.toggle("collapsed");
+          });
+
+          const body = document.createElement("div");
+          body.className = "exam-body";
+
+          filteredTopics.forEach((t) => {
+            const originalIdx = exam.topics.indexOf(t);
+            const topicInExam = String(originalIdx + 1).padStart(2, "0");
+            const baseCode = `J${s.gradeCode}${s.semCode}GE_${exam.no}${topicInExam}${t.seq}`;
+            const cCode = `${baseCode}_C01`;
+            const isDone = Boolean(progress[cCode]);
+
+            const row = document.createElement("div");
+            row.className = "topic-row" + (isDone ? " completed" : "");
+
+            row.innerHTML = `
+              <div class="topic-left">
+                <input type="checkbox" class="topic-check" ${isDone ? "checked" : ""} aria-label="標記完成 ${t.title}" />
+                <div class="topic-info">
+                  <span class="topic-code">${cCode}</span>
+                  <span class="topic-title">${t.title}</span>
+                </div>
+              </div>
+              <div class="topic-actions">
+                <a class="action-btn gold" href="02_自動產出影片/${cCode}.mp4" target="_blank">觀念片 C01</a>
+                <a class="action-btn" href="02_自動產出影片/${baseCode}_Q01.mp4" target="_blank">解題片 Q01</a>
+                <a class="action-btn" href="00_原始材料與輸入/${cCode}.pdf" target="_blank">PDF 講義</a>
+                <a class="action-btn" href="03_網站與同步檔案/flashcards/${baseCode}_V01.html" target="_blank">1+N 閃卡</a>
+                <a class="action-btn grid-btn" href="03_網站與同步檔案/grids/${baseCode}_D01.html" target="_blank">方格幾何記憶架構</a>
+              </div>
+            `;
+
+            const checkbox = row.querySelector(".topic-check");
+            checkbox.addEventListener("change", () => toggleComplete(cCode, row));
+
+            body.appendChild(row);
+          });
+
+          section.appendChild(header);
+          section.appendChild(body);
+          contentEl.appendChild(section);
+        });
+      });
+
+      if (!matchedAny) {
+        contentEl.innerHTML = `<div class="empty-state">找不到符合「${searchKeyword}」的主題，請試試其他關鍵字。</div>`;
+      }
+    }
+
+    searchEl.addEventListener("input", (e) => {
+      searchKeyword = e.target.value.trim();
+      renderContent();
+    });
+
+    updateDoneCount();
+    renderTabs();
+    renderContent();
+  </script>
+</body>
+</html>

@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top One 國中國文｜54 核心主題總覽</title>
+  <style>
+    :root {
+      --navy: #0B1D3A;
+      --navy-light: #152D55;
+      --gold: #E5B437;
+      --gold-soft: #FDF6E2;
+      --bg: #F4F6FA;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --done: #10B981;
+      --grid-accent: #1E40AF;
+      --grid-soft: #EFF6FF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    /* 頂部品牌列 */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #FFFFFF;
+      padding: 24px 20px 18px;
+      box-shadow: 0 4px 12px rgba(11, 29, 58, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .progress-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(229, 180, 55, 0.45);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      color: #F9FAFB;
+    }
+
+    .progress-pill strong {
+      color: var(--gold);
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #CBD5E1;
+      margin-bottom: 16px;
+    }
+
+    /* 橫式學期頁籤 */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: rgba(255, 255, 255, 0.1);
+      color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 18px;
+      border-radius: 8px 8px 0 0;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+      font-weight: 800;
+    }
+
+    /* 主內容區 */
+    main {
+      max-width: 1180px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .semester-heading {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 260px;
+      max-width: 360px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #D1D5DB;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(11, 29, 58, 0.12);
+    }
+
+    /* 直式下拉選單（手風琴） */
+    .accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .exam-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .exam-header {
+      width: 100%;
+      background: #FFFFFF;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+
+    .exam-header:hover {
+      background: #F8FAFC;
+    }
+
+    .exam-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .exam-tag {
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .exam-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .chevron {
+      font-size: 14px;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+
+    .exam-section.collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .exam-section.collapsed .exam-body {
+      display: none;
+    }
+
+    .exam-body {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* 單一主題卡片 */
+    .topic-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      background: #FCFDFF;
+      transition: all 0.15s ease;
+    }
+
+    .topic-row:hover {
+      border-color: #CBD5E1;
+      border-left-color: var(--navy);
+      background: #FFFFFF;
+    }
+
+    .topic-row.completed {
+      border-left-color: var(--done);
+      background: #F0FDF4;
+    }
+
+    .topic-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1 1 300px;
+    }
+
+    .topic-check {
+      width: 18px;
+      height: 18px;
+      margin-top: 4px;
+      accent-color: var(--done);
+      cursor: pointer;
+    }
+
+    .topic-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .topic-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+      background: #F1F5F9;
+      padding: 1px 6px;
+      border-radius: 4px;
+      width: fit-content;
+    }
+
+    .topic-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .topic-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .action-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--navy);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .action-btn:hover {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .action-btn.gold {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--navy);
+    }
+
+    .action-btn.gold:hover {
+      background: var(--gold);
+    }
+
+    .action-btn.grid-btn {
+      background: var(--grid-soft);
+      border-color: #93C5FD;
+      color: var(--grid-accent);
+    }
+
+    .action-btn.grid-btn:hover {
+      background: var(--grid-accent);
+      color: #FFFFFF;
+      border-color: var(--grid-accent);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 15px;
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px dashed #CBD5E1;
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 28px auto 0;
+      padding: 0 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand-title">
+          <span class="badge">TOP ONE</span>
+          <h1>國中國文（54 核心主題）</h1>
+        </div>
+        <div class="progress-pill">
+          學習進度：<strong id="done-count">0</strong> / 54 主題
+        </div>
+      </div>
+      <div class="subtitle">
+        對應 108 課綱與國中會考命題趨勢｜6 學期 × 3 次段考 × 3 核心主題
+      </div>
+      <!-- 橫式學期頁籤 -->
+      <nav class="tabs" id="semester-tabs" aria-label="學期切換"></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <div class="semester-heading" id="current-semester-title">國一上（七上）</div>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="搜尋主題關鍵字或代碼（例：修辭、J07UZH）..." />
+      </div>
+    </div>
+
+    <!-- 直式下拉內容區 -->
+    <div class="accordion-group" id="content-area"></div>
+  </main>
+
+  <footer>
+    Top One 數位學習平台｜標準代碼格式：J{年級}{學期}ZH_{段考}{主題}{序號}_C01
+  </footer>
+
+  <script>
+    // 完整 54 主題資料（6 學期 × 3 次段考 × 3 主題）
+    const CURRICULUM = [
+      {
+        id: "7U",
+        tab: "國一上",
+        fullTitle: "國一上（七上）",
+        gradeCode: "07",
+        semCode: "U",
+        exams: [
+          {
+            no: "01",
+            name: "一段",
+            topics: [
+              { seq: "01", title: "01. 字音字形與形似字辨析" },
+              { seq: "02", title: "02. 絕句格律與近體詩基礎" },
+              { seq: "03", title: "03. 記敘文結構與譬喻修辭" }
+            ]
+          },
+          {
+            no: "02",
+            name: "二段",
+            topics: [
+              { seq: "04", title: "04. 詞語褒貶與一字多義" },
+              { seq: "05", title: "05. 標點符號與句型判斷（四大句型）" },
+              { seq: "06", title: "06. 白話散文主旨與細節檢索" }
+            ]
+          },
+          {
+            no: "03",
+            name: "期末",
+            topics: [
+              { seq: "07", title: "07. 文言文基礎虛詞（之、而、以、其）" },
+              { seq: "08", title: "08. 成語典故與誤用辨正" },
+              { seq: "09", title: "09. 應用文基礎（書信、便條）" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "7L",
+        tab: "國一下",
+        fullTitle: "國一下（七下）",
+        gradeCode: "07",
+        semCode: "L",
+        exams: [
+          {
+            no: "01",
+            name: "一段",
+            topics: [
+              { seq: "10", title: "10. 轉化、誇飾與映襯修辭" },
+              { seq: "11", title: "11. 疊字、狀聲詞與感官摹寫" },
+              { seq: "12", title: "12. 論說文論點與論據判讀" }
+            ]
+          },
+          {
+            no: "02",
+            name: "二段",
+            topics: [
+              { seq: "13", title: "13. 倒裝句、省略句與文言句法" },
+              { seq: "14", title: "14. 律詩對仗與平仄判讀" },
+              { seq: "15", title: "15. 題辭與柬帖應用文" }
+            ]
+          },
+          {
+            no: "03",
+            name: "期末",
+            topics: [
+              { seq: "16", title: "16. 寓言故事寓意與人物性格" },
+              { seq: "17", title: "17. 寫景抒情散文與空間移轉" },
+              { seq: "18", title: "18. 國中會考寫作：經驗敘事與首尾呼應" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "8U",
+        tab: "國二上",
+        fullTitle: "國二上（八上）",
+        gradeCode: "08",
+        semCode: "U",
+        exams: [
+          {
+            no: "01",
+            name: "一段",
+            topics: [
+              { seq: "19", title: "19. 詞性判斷與活用（名／動／形）" },
+              { seq: "20", title: "20. 漢賦、樂府詩與古體詩辨識" },
+              { seq: "21", title: "21. 說明文結構與說明方法" }
+            ]
+          },
+          {
+            no: "02",
+            name: "二段",
+            topics: [
+              { seq: "22", title: "22. 文化常識：季節、節慶與時辰" },
+              { seq: "23", title: "23. 借代、雙關與設問修辭" },
+              { seq: "24", title: "24. 文言短篇故事翻譯與因果推論" }
+            ]
+          },
+          {
+            no: "03",
+            name: "期末",
+            topics: [
+              { seq: "25", title: "25. 稱謂語、敬詞與謙詞系統" },
+              { seq: "26", title: "26. 現代詩意象解讀與主旨分析" },
+              { seq: "27", title: "27. 會考白話長文：觀點比較與立場" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "8L",
+        tab: "國二下",
+        fullTitle: "國二下（八下）",
+        gradeCode: "08",
+        semCode: "L",
+        exams: [
+          {
+            no: "01",
+            name: "一段",
+            topics: [
+              { seq: "28", title: "28. 宋詞特色與婉約／豪放派" },
+              { seq: "29", title: "29. 對聯格律與行業／節慶對聯" },
+              { seq: "30", title: "30. 台灣古典與鄉土文學選讀" }
+            ]
+          },
+          {
+            no: "02",
+            name: "二段",
+            topics: [
+              { seq: "31", title: "31. 史傳與筆記小說人物刻劃" },
+              { seq: "32", title: "32. 排比、頂真與層遞修辭" },
+              { seq: "33", title: "33. 邏輯推論：因果、條件與轉折詞" }
+            ]
+          },
+          {
+            no: "03",
+            name: "期末",
+            topics: [
+              { seq: "34", title: "34. 應用文進階（啟事、名片、春聯）" },
+              { seq: "35", title: "35. 科普與圖表跨文本閱讀" },
+              { seq: "36", title: "36. 會考寫作：情境引導與立意取材" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "9U",
+        tab: "國三上",
+        fullTitle: "國三上（九上）",
+        gradeCode: "09",
+        semCode: "U",
+        exams: [
+          {
+            no: "01",
+            name: "一段",
+            topics: [
+              { seq: "37", title: "37. 元曲體制（散曲／雜劇）與韻文總覽" },
+              { seq: "38", title: "38. 儒道法家思想基礎辨識" },
+              { seq: "39", title: "39. 文言文長篇斷句與語譯技巧" }
+            ]
+          },
+          {
+            no: "02",
+            name: "二段",
+            topics: [
+              { seq: "40", title: "40. 章回小說與古典小說流變" },
+              { seq: "41", title: "41. 四大句型與修辭綜合判讀" },
+              { seq: "42", title: "42. 會考題型實戰：單題字詞與成語" }
+            ]
+          },
+          {
+            no: "03",
+            name: "期末",
+            topics: [
+              { seq: "43", title: "43. 會考題型實戰：白話題組推論" },
+              { seq: "44", title: "44. 會考題型實戰：文言題組主旨" },
+              { seq: "45", title: "45. 會考題型實戰：雙篇對讀比較" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "9L",
+        tab: "國三下",
+        fullTitle: "國三下（九下・會考總衝刺）",
+        gradeCode: "09",
+        semCode: "L",
+        exams: [
+          {
+            no: "01",
+            name: "一段",
+            topics: [
+              { seq: "46", title: "46. 會考高頻破音字與錯別字總整" },
+              { seq: "47", title: "47. 會考高頻文言實詞與虛詞總整" },
+              { seq: "48", title: "48. 會考跨領域圖表與資訊判讀" }
+            ]
+          },
+          {
+            no: "02",
+            name: "二段",
+            topics: [
+              { seq: "49", title: "49. 文化常識與韻文時代判別速查" },
+              { seq: "50", title: "50. 現代散文／小說情感轉折判讀" },
+              { seq: "51", title: "51. 會考寫作：四級分到六級分升級技巧" }
+            ]
+          },
+          {
+            no: "03",
+            name: "期末",
+            topics: [
+              { seq: "52", title: "52. 會考模擬題型：易錯陷阱總盤點" },
+              { seq: "53", title: "53. 寫作常見病句與修辭潤飾" },
+              { seq: "54", title: "54. 國中國文全架構心智圖總整" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "topone_junior_chinese_progress_v1";
+    let activeSemId = CURRICULUM[0].id;
+    let searchKeyword = "";
+    let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    const tabsEl = document.getElementById("semester-tabs");
+    const contentEl = document.getElementById("content-area");
+    const titleEl = document.getElementById("current-semester-title");
+    const searchEl = document.getElementById("search-input");
+    const doneCountEl = document.getElementById("done-count");
+
+    function updateDoneCount() {
+      const count = Object.values(progress).filter(Boolean).length;
+      doneCountEl.textContent = count;
+    }
+
+    function toggleComplete(code, rowEl) {
+      progress[code] = !progress[code];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      rowEl.classList.toggle("completed", Boolean(progress[code]));
+      updateDoneCount();
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = "";
+      CURRICULUM.forEach((sem) => {
+        const btn = document.createElement("button");
+        btn.className = "tab-btn" + (sem.id === activeSemId ? " active" : "");
+        btn.textContent = sem.tab;
+        btn.addEventListener("click", () => {
+          activeSemId = sem.id;
+          searchEl.value = "";
+          searchKeyword = "";
+          renderTabs();
+          renderContent();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderContent() {
+      const sem = CURRICULUM.find((s) => s.id === activeSemId);
+      titleEl.textContent = searchKeyword
+        ? `搜尋結果：「${searchKeyword}」`
+        : sem.fullTitle;
+
+      contentEl.innerHTML = "";
+      const targetSems = searchKeyword ? CURRICULUM : [sem];
+      let matchedAny = false;
+
+      targetSems.forEach((s) => {
+        s.exams.forEach((exam) => {
+          const filteredTopics = exam.topics.filter((t, idx) => {
+            const topicInExam = String(idx + 1).padStart(2, "0");
+            const code = `J${s.gradeCode}${s.semCode}ZH_${exam.no}${topicInExam}${t.seq}_C01`;
+            if (!searchKeyword) return true;
+            const kw = searchKeyword.toLowerCase();
+            return t.title.toLowerCase().includes(kw) || code.toLowerCase().includes(kw);
+          });
+
+          if (filteredTopics.length === 0) return;
+          matchedAny = true;
+
+          const section = document.createElement("section");
+          section.className = "exam-section";
+
+          const header = document.createElement("button");
+          header.type = "button";
+          header.className = "exam-header";
+          header.innerHTML = `
+            <span class="exam-title-wrap">
+              <span class="exam-tag">${s.tab}・${exam.name}</span>
+              <span class="exam-name">${exam.name}範圍（${filteredTopics.length} 主題）</span>
+            </span>
+            <span class="chevron">▼</span>
+          `;
+          header.addEventListener("click", () => {
+            section.classList.toggle("collapsed");
+          });
+
+          const body = document.createElement("div");
+          body.className = "exam-body";
+
+          filteredTopics.forEach((t) => {
+            const originalIdx = exam.topics.indexOf(t);
+            const topicInExam = String(originalIdx + 1).padStart(2, "0");
+            const baseCode = `J${s.gradeCode}${s.semCode}ZH_${exam.no}${topicInExam}${t.seq}`;
+            const cCode = `${baseCode}_C01`;
+            const isDone = Boolean(progress[cCode]);
+
+            const row = document.createElement("div");
+            row.className = "topic-row" + (isDone ? " completed" : "");
+
+            row.innerHTML = `
+              <div class="topic-left">
+                <input type="checkbox" class="topic-check" ${isDone ? "checked" : ""} aria-label="標記完成 ${t.title}" />
+                <div class="topic-info">
+                  <span class="topic-code">${cCode}</span>
+                  <span class="topic-title">${t.title}</span>
+                </div>
+              </div>
+              <div class="topic-actions">
+                <a class="action-btn gold" href="02_自動產出影片/${cCode}.mp4" target="_blank">觀念片 C01</a>
+                <a class="action-btn" href="02_自動產出影片/${baseCode}_Q01.mp4" target="_blank">解題片 Q01</a>
+                <a class="action-btn" href="00_原始材料與輸入/${cCode}.pdf" target="_blank">PDF 講義</a>
+                <a class="action-btn" href="03_網站與同步檔案/flashcards/${baseCode}_V01.html" target="_blank">1+N 閃卡</a>
+                <a class="action-btn grid-btn" href="03_網站與同步檔案/grids/${baseCode}_D01.html" target="_blank">方格幾何記憶架構</a>
+              </div>
+            `;
+
+            const checkbox = row.querySelector(".topic-check");
+            checkbox.addEventListener("change", () => toggleComplete(cCode, row));
+
+            body.appendChild(row);
+          });
+
+          section.appendChild(header);
+          section.appendChild(body);
+          contentEl.appendChild(section);
+        });
+      });
+
+      if (!matchedAny) {
+        contentEl.innerHTML = `<div class="empty-state">找不到符合「${searchKeyword}」的主題，請試試其他關鍵字。</div>`;
+      }
+    }
+
+    searchEl.addEventListener("input", (e) => {
+      searchKeyword = e.target.value.trim();
+      renderContent();
+    });
+
+    updateDoneCount();
+    renderTabs();
+    renderContent();
+  </script>
+</body>
+</html>
